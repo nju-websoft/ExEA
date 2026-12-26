@@ -1027,11 +1027,10 @@ class EAExplainer(torch.nn.Module):
                         tri1 = set(tri1 + exp_tri1)
                         tri2 = set(tri2 + exp_tri2)
                     
-                    for cur in tri1[:3]:
+                    for cur in tri1:
                         f.write(str(cur[0]) + '\t' + str(cur[1]) + '\t' + str(cur[2]) + '\n')
-                    for cur in tri2[:3]:
+                    for cur in tri2:
                         f.write(str(cur[0]) + '\t' + str(cur[1]) + '\t' + str(cur[2]) + '\n')
-                    f.write(str(0) + '\t' + str(0) + '\t' + str(0) + '\n')
             if version == 1:
                 self.get_test_file_mask('../datasets/' + lang + '-en_f/base/exp_ours' + str(version), str(version))
             else:
@@ -2585,7 +2584,7 @@ class EAExplainer(torch.nn.Module):
         new_p2 = self.change_pattern_id(p2, e_dict, r_dict)
         # print(p1, len(p1))
         new_p = new_p1 + new_p2
-        explain = Anchor_two(model, len(p1) + len(p2), list(range(len(p1) + len(p2))), len(p1), e1, e2, self.embed)
+        explain = Anchor(model, len(p1) + len(p2), list(range(len(p1) + len(p2))), len(p1), e1, e2, self.embed, self.lang)
         rule = explain.compute(30, 0.6)
         need, delete = self.analyze_rule(rule)
         need_tri = []

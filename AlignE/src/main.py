@@ -921,7 +921,7 @@ class EAExplainer(torch.nn.Module):
                         gid1 = int(gid1)
                         gid2 = int(gid2)
                         # exp = self.explain(gid1, gid2)
-                        tri = self.explain_shapely(gid1, gid2)
+                        tri = self.explain_lime(gid1, gid2)
                         
                         for cur in tri:
                             f.write(str(cur[0]) + '\t' + str(cur[1]) + '\t' + str(cur[2]) + '\n')
@@ -935,7 +935,7 @@ class EAExplainer(torch.nn.Module):
                         gid1 = int(gid1)
                         gid2 = int(gid2)
                         # exp = self.explain(gid1, gid2)
-                        tri = self.explain_shapely(gid1, gid2)
+                        tri = self.explain_lime(gid1, gid2)
                         
                         for cur in tri:
                             f.write(str(cur[0]) + '\t' + str(cur[1]) + '\t' + str(cur[2]) + '\n')
@@ -947,7 +947,6 @@ class EAExplainer(torch.nn.Module):
             if self.lang == 'zh':
                 with open('../datasets/dbp_z_e/exp_anchor', 'w') as f:
                     for i in trange(len(self.test_indices)):
-                        i = 1
                         gid1, gid2 = self.test_indices[i]
                         gid1 = int(gid1)
                         gid2 = int(gid2)
@@ -1004,8 +1003,8 @@ class EAExplainer(torch.nn.Module):
                         rule = self.explain_lore(gid1, gid2)
                         f.write(str(rule) + '\n')             
             elif self.lang == 'ja':
-                with open('../datasets/dbp_j_e/exp_lore', 'a') as f:
-                    for i in trange(886, len(self.test_indices)):
+                with open('../datasets/dbp_j_e/exp_lore', 'w') as f:
+                    for i in trange(len(self.test_indices)):
                         gid1, gid2 = self.test_indices[i]
                         gid1 = int(gid1)
                         gid2 = int(gid2)

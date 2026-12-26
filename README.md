@@ -28,7 +28,11 @@ There is a folder for each model, organized as follows:
      |- src/  
 ```
 
-`datasets` stores the DBP15K dataset and the generated explanation will be placed under the corresponding sub-dataset. The trained model is saved under the `saved_model`.  The code files are placed in `src`. The implementation of [LORE](https://github.com/riccotti/LORE) and [Anchor](https://github.com/marcotcr/anchor?tab=readme-ov-file) comes from the github repositories given in the original papers.
+`datasets` stores the DBP15K and OpenEA datasets, and the generated explanations will be placed under the corresponding sub-dataset. The trained base EA models and embeddings are saved under `saved_model`. The code files are placed in `src`. The implementation of [LORE](https://github.com/riccotti/LORE) and [Anchor](https://github.com/marcotcr/anchor?tab=readme-ov-file) comes from the github repositories given in the original papers.
+
+> **Notes on Base Models & Saved Files:**
+> - This repository focuses on post-hoc explanation generation and entity alignment repair, and provides pre-trained embeddings/checkpoints under `saved_model/`. To run ExEA on a new dataset, please first train the corresponding base EA model (e.g., [OpenEA](https://github.com/nju-websoft/OpenEA) for MTransE/AlignE/GCN-Align, or [Dual-AMN](https://github.com/MaoXinn/Dual-AMN)) and export the trained embeddings and predicted pairs (`pair.txt`) into `saved_model/` and `datasets/`.
+> - In `MTransE/saved_model/`, `mapping_mat*.npy` stores the mapped KG1 entity embeddings projected into KG2's embedding space.
 
 For example, To run Explanation Generation by ExEA on the zh -en dataset , enter `src/` and run:
 

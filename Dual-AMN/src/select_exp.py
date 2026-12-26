@@ -293,6 +293,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     lang = args.lang
     method = args.method
+    num = args.num
     align_method = 'Dual-AMN'
     method1 = 'lime'
     if method == 'lore':
